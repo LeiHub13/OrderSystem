@@ -1,3 +1,37 @@
+server:
+  port: 8080
+
 spring:
   application:
     name: OrderSystem
+  # 数据源 —— 请按本机 MySQL 实际情况修改 url/username/password
+  datasource:
+    url: jdbc:mysql://localhost:3306/order_system?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  rabbitmq:
+    addresses: localhost
+    password: 123456
+    port: 5555
+    stream:
+      username: admin
+
+  data:
+    redis:
+      host: localhost
+      password:
+
+# MyBatis-Plus 配置
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true   # 下划线转驼峰(create_time → createTime)
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl   # 控制台打印 SQL,联调方便
+  global-config:
+    db-config:
+      id-type: auto                       # 主键自增
+# 日志级别,便于联调
+logging:
+  level:
+    com.example.ordersystem: debug
+    com.baomidou.mybatisplus: debug
